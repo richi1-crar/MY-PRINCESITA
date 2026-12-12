@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120b13">
+<title>Para Alejandra | Un regalo especial</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #120b13;
+  --panel: #211520;
+  --gold: #e7c27b;
+  --pink: #f47b9e;
+  --white: #fff8f8;
+  --muted: #c9b7c2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button, a { font: inherit; }
+a { text-decoration: none; }
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #70324c88, transparent 55%),
+    linear-gradient(145deg, #21101e, #100b12);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "♥";
+  position: absolute;
+  font-size: 450px;
+  color: #ffffff06;
+  transform: rotate(-15deg);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 850px;
+  animation: appear 1.5s ease;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font: 600 clamp(52px, 10vw, 105px)/1.05 'Playfair Display', serif;
+}
+
+.hero h1 span { color: var(--pink); }
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  line-height: 1.9;
+  margin: 28px auto;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  padding: 15px 28px;
+  color: #241521;
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-4px);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 18px;
+  background: #120b13ed;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff12;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 12px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+section {
+  width: min(1150px, 100%);
+  margin: auto;
+  padding: 100px 35px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.section-heading h2 {
+  font: 500 clamp(34px, 5vw, 55px) 'Playfair Display', serif;
+  margin-top: 12px;
+}
+
+.intro {
+  max-width: 780px;
+  text-align: center;
+  margin: auto;
+  color: var(--muted);
+  line-height: 2.1;
+  font-size: 15px;
+}
+
+.feature {
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid #e7c27b55;
+  box-shadow: 0 25px 70px #0005;
+}
+
+video {
+  width: 100%;
+  display: block;
+  background: #080608;
+  max-height: 580px;
+}
+
+.feature-info {
+  text-align: center;
+  padding: 25px;
+}
+
+.feature-info h3 {
+  color: var(--gold);
+  font: 25px 'Playfair Display', serif;
+}
+
+.feature-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.video-card {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #ffffff18;
+  border-radius: 18px;
+  transition: .35s;
+}
+
+.video-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.video-card video { aspect-ratio: 16 / 9; }
+
+.video-info { padding: 20px; }
+
+.video-info h3 {
+  font: 22px 'Playfair Display', serif;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.video-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.quote {
+  padding: 32px 22px;
+  text-align: center;
+  background: linear-gradient(145deg, #38202f, #1b121b);
+  border: 1px solid #e7c27b55;
+  border-radius: 18px;
+  font: 21px/1.6 'Playfair Display', serif;
+}
+
+.letter {
+  max-width: 850px;
+  margin: auto;
+  padding: clamp(25px, 6vw, 55px);
+  background: #f5e9df;
+  color: #392530;
+  border-radius: 20px;
+  box-shadow: 0 25px 70px #0005;
+}
+
+.letter h2 {
+  color: #9b3c60;
+  font: 38px 'Playfair Display', serif;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 2.1;
+  margin-bottom: 20px;
+}
+
+.signature {
+  color: #a13e62;
+  font: 26px 'Playfair Display', serif;
+  text-align: right;
+  margin-top: 35px;
+}
+
+.final {
+  text-align: center;
+  padding: 100px 20px;
+  background: radial-gradient(ellipse at center, #51253c, #120b13 70%);
+}
+
+.final h2 {
+  font: clamp(36px, 7vw, 65px) 'Playfair Display', serif;
+}
+
+.final p {
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid #ffffff15;
+}
+
+footer strong { color: var(--pink); }
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: var(--pink);
+  pointer-events: none;
+  z-index: 100;
+  animation: float 7s linear forwards;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:700px) {
+  nav { gap: 15px; }
+  nav a { font-size: 11px; }
+  section { padding: 75px 20px; }
+  .video-grid, .quotes { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">UN DETALLE HECHO CON AMOR</div>
+    <h1>Para ti,<br><span>Alejandra</span> ♥</h1>
+    <p>
+      No todos los recuerdos caben en una fotografía.
+      Por eso preparé este pequeño lugar para guardar
+      algunos momentos especiales.
+    </p>
+    <a class="btn" href="#bienvenida">DESCUBRIR MI REGALO</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#bienvenida">Bienvenida</a>
+  <a href="#pelicula">Película</a>
+  <a href="#videos">Vídeos</a>
+  <a href="#frases">Recuerdos</a>
+  <a href="#carta">Carta</a>
+</nav>
+
+<section id="bienvenida">
+  <div class="section-heading">
+    <small>ESTE ESPACIO ES TUYO</small>
+    <h2>Mi persona especial</h2>
+  </div>
+  <p class="intro">
+    Alejandra, aquí no encontrarás cosas perfectas.
+    Encontrarás momentos, detalles y palabras que preparé
+    pensando en ti. Quise hacer algo diferente, algo que
+    pudieras abrir y recordar con una sonrisa.
+  </p>
+</section>
+
+<section id="pelicula">
+  <div class="section-heading">
+    <small>RECUERDOS QUE VIVEN</small>
+    <h2>Nuestra película</h2>
+  </div>
+
+  <div class="feature">
+    <video controls playsinline preload="metadata">
+      <!-- REEMPLAZA ESTA LÍNEA POR EL VÍDEO PRINCIPAL INCRUSTADO -->
+      <source src="PEGA_AQUI_VIDEO_PRINCIPAL" type="video/mp4">
+      Tu navegador no admite este vídeo.
+    </video>
+    <div class="feature-info">
+      <h3>Un recuerdo para siempre ♥</h3>
+      <p>Hay momentos que merecen reproducirse una y otra vez.</p>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="section-heading">
+    <small>UNA COLECCIÓN ESPECIAL</small>
+    <h2>Mis escenas favoritas</h2>
+  </div>
+
+  <div class="video-grid">
+
+    <article class="video-card">
+      <video controls playsinline preload="metadata">
+        <!-- REEMPLAZA POR EL VÍDEO 1 INCRUSTADO -->
+        <source src="PEGA_AQUI_VIDEO_1" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h3>MI princesita ♥</h3>
+        <p>Un pequeño momento que merece quedarse para siempre.</p>
+      </div>
+    </article>
+
+    <article class="video-card">
+      <video controls playsinline preload="metadata">
+        <!-- REEMPLAZA POR EL VÍDEO 2 INCRUSTADO -->
+        <source src="PEGA_AQUI_VIDEO_2" type="video/mp4">
+      </video>
+      <div class="video-info">
+      <h3>La sonrisa que ilumina mis días ❤️</h3>
+<p>Uno de esos pequeños detalles tuyos que me encanta volver a ver.</p>
+      </div>
+    </article>
+
+    <article class="video-card">
+      <video controls playsinline preload="metadata">
+        <!-- REEMPLAZA POR EL VÍDEO 3 INCRUSTADO -->
+        <source src="PEGA_AQUI_VIDEO_3" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h3>TE AMOO</h3>
+        <p>MI BB</p>
+      </div>
+    </article>
+
+    <article class="video-card">
+      <video controls playsinline preload="metadata">
+        <!-- REEMPLAZA POR EL VÍDEO 4 INCRUSTADO -->
+        <source src="PEGA_AQUI_VIDEO_4" type="video/mp4">
+      </video>
+      <div class="video-info">
+        <h3>Para volver a verlo</h3>
+        <p>Los detalles pequeños también crean grandes recuerdos.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="frases">
+  <div class="section-heading">
+    <small>PALABRAS PARA TI</small>
+    <h2>Unas pequeñas razones</h2>
+  </div>
+
+  <div class="quotes">
+    <div class="quote">Tu sonrisa tiene una manera especial de iluminar los días. ♥</div>
+    <div class="quote">Hay personas que llegan y hacen especiales los momentos sencillos.</div>
+    <div class="quote">Algunos recuerdos no necesitan filtros para ser bonitos.</div>
+  </div>
+</section>
+
+
+<section id="carta">
+  <div class="section-heading">
+    <small>PALABRAS QUE NACEN DEL CORAZÓN</small>
+    <h2>Una carta para ti, Alejandra</h2>
+  </div>
+
+  <div class="letter">
+    <h2>Mi princesita hermosa ❤️</h2>
+
+    <p>
+      Mi querida Alejandra:
+    </p>
+
+    <p>
+      No sé exactamente por dónde comenzar, porque hay tantas
+      cosas que quisiera decirte que a veces las palabras parecen
+      quedarse pequeñas. Pero hoy quiero tomarme un momento para
+      escribirte algo especial, algo que puedas leer tranquilamente
+      y que te recuerde lo importante que eres para mí.
+    </p>
+
+    <p>
+      Quizás nuestra historia no sea como la de muchas parejas.
+      Todavía no hemos tenido la oportunidad de encontrarnos,
+      mirarnos frente a frente o compartir un abrazo. Aún tenemos
+      muchos momentos por vivir y muchas experiencias que nos
+      esperan. Sin embargo, eso no significa que no podamos
+      valorar lo bonito que estamos construyendo.
+    </p>
+
+    <p>
+      Me gusta recibir tus vídeos, ver tus sonrisas y descubrir
+      esos pequeños detalles que compartes conmigo. Tal vez para
+      ti sean solamente vídeos, pero para mí son una manera de
+      conocerte un poquito más, de acercarme a tu mundo y de
+      tener algo bonito que volver a mirar cuando pienso en ti.
+    </p>
+
+    <p>
+      Quiero que sepas que no hice esta página por hacer algo
+      cualquiera. La preparé pensando en ti, escogiendo cada
+      detalle y buscando la manera de crear un regalo diferente.
+      Quería que tuvieras un lugar donde encontrar tus vídeos,
+      algunas palabras bonitas y una pequeña sorpresa que llevara
+      tu nombre.
+    </p>
+
+    <p>
+      Me encanta que podamos compartir momentos, conversaciones,
+      risas y detalles incluso estando lejos. Sé que todavía nos
+      falta vivir muchas cosas, pero precisamente eso hace que
+      existan tantas ilusiones y tantas historias que algún día
+      podremos contar.
+    </p>
+
+    <p>
+      No quiero prometerte un mundo perfecto, porque sé que
+      ninguna historia lo es. Quiero valorar lo que tenemos,
+      seguir conociéndote, escucharte, hacerte sonreír y demostrarte
+      con pequeños detalles que eres alguien muy especial para mí.
+    </p>
+
+    <p>
+      Ojalá algún día podamos cambiar las videollamadas por
+      conversaciones frente a frente, las pantallas por momentos
+      compartidos y estos recuerdos digitales por nuevas
+      experiencias. Será bonito poder mirar atrás y recordar
+      cómo comenzó todo.
+    </p>
+
+    <p>
+      Mientras llega ese momento, quería regalarte algo que
+      pudieras conservar. Por eso están aquí tus vídeos:
+      porque cada uno tiene algo de ti, de tu esencia y de
+      esos pequeños instantes que has querido compartir conmigo.
+    </p>
+
+    <p>
+      Gracias por permitirme conocerte, por cada detalle,
+      por tu tiempo y por formar parte de mis días.
+      Nunca olvides que mereces cosas bonitas, tranquilidad,
+      alegría y muchísimas razones para sonreír.
+    </p>
+
+    <p>
+      Y si alguna vez vuelves a abrir esta página, quiero que
+      recuerdes que detrás de cada palabra hubo alguien que
+      se tomó el tiempo de prepararla especialmente para ti.
+    </p>
+
+    <p>
+      Te quiero muchísimo, mi princesita. ❤️
+      Espero que este pequeño regalo te saque una sonrisa
+      tan bonita como las que me regalas en tus vídeos.
+    </p>
+
+    <div class="signature">
+      Con todo mi cariño,<br>
+      Richard ❤️
+    </div>
+  </div>
+</section>
+>
+
+<div class="final">
+  <h2>Esto es para ti, Alejandra ♥</h2>
+  <p>Porque algunos recuerdos merecen un lugar especial.</p>
+</div>
+
+<footer>
+  Hecho con cariño para <strong>Alejandra</strong> ♥
+  <p style="margin-top:10px">Un pequeño universo de recuerdos.</p>
+</footer>
+
+<script>
+function createHeart() {
+  const heart = document.createElement('span');
+  heart.className = 'heart';
+  heart.textContent = '♥';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+  heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 900);
+
+document.querySelectorAll('video').forEach(video => {
+  video.addEventListener('play', () => {
+    document.querySelectorAll('video').forEach(other => {
+      if (other !== video) other.pause();
+    });
+  });
+});
+</script>
+
+</body>
+</html>
